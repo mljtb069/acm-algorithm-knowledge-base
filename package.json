@@ -1,0 +1,39 @@
+{
+  "name": "acm-kb",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"wait-on http://127.0.0.1:5175/api/health && npm run dev -w client\"",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:client": "vitest run --project client",
+    "test:server": "vitest run --project server",
+    "typecheck": "tsc -b",
+    "ci": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "concurrently": "^9.1.0",
+    "jsdom": "^29.1.1",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
+    "puppeteer": "^24.42.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.5",
+    "wait-on": "^9.0.5"
+  },
+  "dependencies": {
+    "katex": "^0.16.45",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  }
+}
